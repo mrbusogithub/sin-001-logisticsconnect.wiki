@@ -8,7 +8,7 @@ Building a distributed logistics system requires balancing data integrity, netwo
 
 ## 2. Synchronous REST vs. Asynchronous MQ
 **The Evolution:** ETA calculations initially relied on synchronous HTTP polling to the `delay-stage-service`. This was refactored to an asynchronous ActiveMQ topic (`package-status-topic`).
-**The Trade-off:** Synchronous REST creates tight coupling and a single point of failure. The Message Queue introduces eventual consistency but massively improves system resilience; the `transit-service` can now calculate ETAs using cached topic states even if the delay service goes offline.
+**The Trade-off:** Synchronous REST creates tight coupling and a single point of failure. The message-based design introduces eventual consistency and removes the synchronous runtime dependency between Transit Service and Delay Stage Service. This can improve availability of the consuming service when the producer is temporarily unavailable, but introduces additional failure modes such as delayed, duplicated or malformed messages; the `transit-service` can now calculate ETAs using cached topic states even if the delay service goes offline.
 
 ## 3. Microservice Granularity
 **The Decision:** Splitting the system into five independent Maven modules.
