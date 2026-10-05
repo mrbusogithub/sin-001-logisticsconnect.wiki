@@ -1,24 +1,8 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>LogisticsConnect System Documentation</h1><p>Welcome to the <strong>LogisticsConnect</strong> wiki.</p><p>This documentation describes the design, implementation, testing strategy, and delivery plan for transforming a legacy logistics data export into a <strong>decoupled, service-oriented and event-driven system</strong>.</p><p>The project is developed incrementally across four iterations:</p><ol><li><p><strong>Iteration 1 — Data Ingestion &amp; Sanitisation</strong></p></li><li><p><strong>Iteration 2 — REST Service Integration</strong></p></li><li><p><strong>Iteration 3 — Event-Driven Integration with ActiveMQ</strong></p></li><li><p><strong>Iteration 4 — AlertBot &amp; Final Integration</strong></p></li></ol><p>The project prioritises <strong>clean data, explicit service contracts, automated testing, reliable integration, and maintainable service boundaries</strong>.</p><hr><h2>Navigation Directory</h2><h3>Strategy &amp; Planning</h3><ul><li><p><a href="https://chatgpt.com/c/Milestones-and-DoD">Project Strategy &amp; Milestones</a> — Delivery roadmap, iteration scope, acceptance criteria, and Definitions of Done (DoD).</p></li><li><p><a href="https://chatgpt.com/c/Iteration-Plan">Iteration &amp; Execution Plan</a> — TDD workflow, development phases, testing strategy, dependencies, and implementation tasks.</p></li></ul><h3>Architecture &amp; Technical Specs</h3><ul><li><p><a href="https://chatgpt.com/c/Architecture-and-Tradeoffs">System Architecture &amp; Trade-offs</a> — Service boundaries, synchronous REST vs asynchronous messaging, data ownership, and architectural decisions.</p></li><li><p><a href="https://chatgpt.com/c/Service-Contracts">Service Contracts</a> — REST endpoints, request/response formats, message contracts, validation rules, and integration expectations.</p></li><li><p><a href="https://chatgpt.com/c/Testing-Strategy">Testing Strategy</a> — Unit, integration, contract, failure-path, and end-to-end testing.</p></li><li><p><a href="https://chatgpt.com/c/Definition-of-Ready-and-Done">Definition of Ready &amp; Definition of Done</a> — Conditions required before starting and completing work.</p></li></ul><hr><h1>Quick System Overview</h1><h3>Technology Stack</h3>
-Area | Technology
--- | --
-Language | Java 21
-REST API | Javalin
-Messaging | Apache ActiveMQ / JMS
-Containerisation | Docker
-Testing | JUnit 5
-Build | Maven
-Source Control | Git / GitHub
-Architecture | Independent services with REST and asynchronous messaging
-
-</body></html><!--EndFragment-->
-</body>
-</html># LogisticsConnect System Documentation
+# LogisticsConnect System Documentation
 
 Welcome to the **LogisticsConnect** wiki.
 
-This documentation describes the design, implementation, testing strategy, and delivery plan for transforming a legacy logistics data export into a **decoupled, service-oriented and event-driven system**.
+This documentation details the architectural evolution, data sanitization strategy, and execution plan for transforming a legacy logistics export into a decoupled, service-oriented and event-driven system.
 
 The project is developed incrementally across four iterations:
 
@@ -35,19 +19,19 @@ The project prioritises **clean data, explicit service contracts, automated test
 
 ### Strategy & Planning
 
-* [[Project Strategy & Milestones](https://chatgpt.com/c/Milestones-and-DoD)](Milestones-and-DoD) — Delivery roadmap, iteration scope, acceptance criteria, and Definitions of Done (DoD).
-* [[Iteration & Execution Plan](https://chatgpt.com/c/Iteration-Plan)](Iteration-Plan) — TDD workflow, development phases, testing strategy, dependencies, and implementation tasks.
+* [Project Strategy & Milestones](Milestones-and-DoD) — Delivery roadmap, iteration scope, acceptance criteria, and Definitions of Done (DoD).
+* [Iteration & Execution Plan](Iteration-Plan) — TDD workflow, development phases, testing strategy, dependencies, and implementation tasks.
 
 ### Architecture & Technical Specs
 
-* [[System Architecture & Trade-offs](https://chatgpt.com/c/Architecture-and-Tradeoffs)](Architecture-and-Tradeoffs) — Service boundaries, synchronous REST vs asynchronous messaging, data ownership, and architectural decisions.
-* [[Service Contracts](https://chatgpt.com/c/Service-Contracts)](Service-Contracts) — REST endpoints, request/response formats, message contracts, validation rules, and integration expectations.
-* [[Testing Strategy](https://chatgpt.com/c/Testing-Strategy)](Testing-Strategy) — Unit, integration, contract, failure-path, and end-to-end testing.
-* [[Definition of Ready & Definition of Done](https://chatgpt.com/c/Definition-of-Ready-and-Done)](Definition-of-Ready-and-Done) — Conditions required before starting and completing work.
+* [System Architecture & Trade-offs](Architecture-and-Tradeoffs) — Service boundaries, synchronous REST vs asynchronous messaging, data ownership, and architectural decisions.
+* [Service Contracts](Service-Contracts) — REST endpoints, request/response formats, message contracts, validation rules, and integration expectations.
+* [Testing Strategy](Testing-Strategy) — Unit, integration, contract, failure-path, and end-to-end testing.
+* [Definition of Ready & Definition of Done](Definition-of-Ready-and-Done) — Conditions required before starting and completing work.
 
 ---
 
-# Quick System Overview
+## Quick System Overview
 
 ### Technology Stack
 
@@ -102,7 +86,7 @@ The system progressively evolves from a simple data-ingestion pipeline into an e
                                    │
                                    ▼
                         ┌──────────────────────┐
-                        │ Transit Service     │
+                        │ Transit Service      │
                         │      :7053           │
                         └──────────┬───────────┘
                                    │
@@ -321,9 +305,9 @@ Commits should represent **real development increments** rather than artificiall
 
 | Page                                                                     | Purpose                                            |
 | ------------------------------------------------------------------------ | -------------------------------------------------- |
-| [[Project Strategy & Milestones](https://chatgpt.com/c/Milestones-and-DoD)](Milestones-and-DoD)                      | Delivery roadmap and milestone acceptance criteria |
-| [[Iteration & Execution Plan](https://chatgpt.com/c/Iteration-Plan)](Iteration-Plan)                             | Development workflow and issue breakdown           |
-| [[System Architecture & Trade-offs](https://chatgpt.com/c/Architecture-and-Trade-offs)](Architecture-and-Trade-offs)          | Architecture decisions and trade-offs              |
-| [[Service Contracts](https://chatgpt.com/c/Service-Contracts)](Service-Contracts)                                   | REST and JMS contracts                             |
-| [[Testing Strategy](https://chatgpt.com/c/Testing-Strategy)](Testing-Strategy)                                     | Testing approach                                   |
-| [[Definition of Ready & Definition of Done](https://chatgpt.com/c/Definition-of-Ready-and-Done)](Definition-of-Ready-and-Done) | Quality gates                                      |
+| [Project Strategy & Milestones](Milestones-and-DoD)                       | Delivery roadmap and milestone acceptance criteria |
+| [Iteration & Execution Plan](Iteration-Plan)                             | Development workflow and issue breakdown           |
+| [System Architecture & Trade-offs](Architecture-and-Tradeoffs)           | Architecture decisions and trade-offs              |
+| [Service Contracts](Service-Contracts)                                   | REST and JMS contracts                             |
+| [Testing Strategy](Testing-Strategy)                                     | Testing approach                                   |
+| [Definition of Ready & Definition of Done](Definition-of-Ready-and-Done) | Quality gates                                      |
